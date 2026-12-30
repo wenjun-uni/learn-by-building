@@ -1,8 +1,23 @@
-# Test evidence
-Executed: `python -m unittest discover -s tests -v` — 10 tests passed in 5.235s: full workflow/export, out-of-order stage gates, invalid inputs, repeated request ID, latest draft approval, evidence and cross-project task isolation, cross-origin write rejection, persistence, missing live configuration failure, interrupted request recovery.
-Executed: Python compile and Node syntax check — passed.
-Attempted: `CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` — browser started, navigation to loopback was blocked with ERR_BLOCKED_BY_ADMINISTRATOR. UI flow, responsive rendering, clipboard and download behavior not verified in a real browser. Browser test included, but must run locally; not counted as pass. No real model API call executed. No independent reviewer-agent swarm performed.
+# Testing the demo
 
-Manual acceptance: create a project, try empty name/idea, generate requirements, regenerate and approve latest, generate and approve design, generate tasks, attempt Done without evidence, save evidence, refresh and reopen project, export Markdown, switch language, restart server and verify data. Confirm demo banner; if testing live, inspect provider costs and error handling.
+The test suite only uses local services and temporary databases. Never supply a real API key or personal project data for these checks.
 
-Known limitations: no public auth, no edit/reopen of approved plans, no task deletion, no automatic code execution, no actual AI feedback in demo mode, no proof of provider exactly-once billing, task progress self-reported. Single server instance only. UI refresh resets active view to home. No production security audit.
+## API and persistence
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Ten tests passed on macOS with Python 3.14. They exercise generated documents and exports, stage gates, invalid input, request deduplication, approval of the latest draft, task evidence, cross-project isolation, cross-origin write rejection, persistence, missing live configuration and interruption recovery.
+
+## Browser
+
+```sh
+python3 -m pip install playwright==1.66.1
+python3 -m playwright install chromium
+python3 tests/browser_test.py
+```
+
+The browser test passed locally with Playwright and Chrome. Set `CHROMIUM_PATH` to an installed Chrome or Chromium executable to use it instead of the bundled browser. The test starts a loopback server, creates a sample project, approves requirements and design drafts, saves one of four tasks with evidence, reloads, reopens the project and checks the exported Markdown. It then switches the UI to English and checks the page width at 390 pixels.
+
+The final desktop view is saved to `browser-preview.png` in the current directory. This disposable test output is ignored by Git. The suite does not call a real model, verify clipboard access, or simulate a production deployment.

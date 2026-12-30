@@ -1,6 +1,12 @@
 # Learn by Building
 
+![Learn by Building](showcase/cover.svg)
+
+[English](README.en.md) · [架构、开发与路线图](DEVELOPMENT.md) · [自动测试](https://github.com/wenjun-uni/learn-by-building/actions/workflows/checks.yml) · [发布版本](https://github.com/wenjun-uni/learn-by-building/releases)
+
 在本地工作台上把一个想法拆成需求、架构、可执行任务和验收证据，边实现边学习软件工程。
+
+![Learn by Building · 示例画面](showcase/preview.png)
 
 ## 启动（Python 3.10+，无需 pip/npm 安装）
 解压，打开终端，进入本文件所在目录。
@@ -57,3 +63,11 @@ python3 -m playwright install chromium
 python3 tests/browser_test.py
 ```
 运行结果见 `docs/TESTING.md`。
+
+## 相关项目
+
+[AXIOM](https://github.com/wenjun-uni/axiom-local) · [BuildLens](https://github.com/wenjun-uni/buildlens-research) · [作品目录](https://github.com/wenjun-uni/wenjun-uni)
+
+## 许可范围
+
+本项目的原创代码采用 [MIT 许可](LICENSE)。上游代码、第三方数据、素材和商标分别遵循原有条款。
